@@ -79,6 +79,21 @@ body.nopix .hero-bg{background:
 body.nopix .hero-bg img{display:none}
 body.nopix .hero-bg::after{background:linear-gradient(to top,rgba(8,7,9,.6),rgba(8,7,9,.05) 60%,rgba(8,7,9,.3))}
 
+/* ============ BEST OF ============ */
+.bocity{font-family:var(--serif);font-size:23px;margin:34px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.bocity span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin-top:5px;font-weight:400}
+table.bot{width:100%;table-layout:fixed}
+table.bot th:first-child,table.bot td.bod{width:76px}
+table.bot th:last-child,table.bot td.bos{width:31%}
+table.bot td{vertical-align:top;line-height:1.55;font-size:13.5px}
+td.bod{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:13px}
+td.bos{font-weight:600}
+td.bos::before{content:"\2605 ";color:var(--accent)}
+@media(max-width:720px){table.bot,table.bot tr,table.bot td,table.bot th{display:block;width:auto!important}
+  table.bot th{display:none}table.bot tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+  table.bot td{padding:2px 0}}
+
 /* ============ BAR ============ */
 .bar{position:sticky;top:0;z-index:200;background:color-mix(in srgb,var(--paper) 86%,transparent);
   backdrop-filter:saturate(170%) blur(16px);border-bottom:1px solid var(--rule)}
@@ -294,7 +309,7 @@ footer b{color:var(--ink2)}
   .panel{padding:22px 18px}
   .chapter{min-height:260px;margin-top:52px}
 }
-@media print{.bar,.filt,.tools,.cue,#prog,.lb{display:none!important}.day{break-inside:avoid}.rv{opacity:1;transform:none}}
+@media print{.bar,.filt,.tools,.cue,#prog,.lb{display:none!important}.day{break-inside:auto}.dhead{break-after:avoid}.tl li,figure,.duo,.strip,.tonight{break-inside:avoid}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -352,12 +367,11 @@ const PHOTOS = {"abomb-dome":{"file":"data:image/webp;base64,UklGRt67AABXRUJQVlA
 const RATE = 0.583;
 const DIR = "";
 const TRIP = {
-  stats:[["16","nights"],["6","travellers"],["6","cities"],["₹2.6–3.0L","per head"]],
+  stats:[["16","nights"],["6","travellers"],["5","bases"],["₹2.5–2.9L","per head"]],
   segments:[
-    {id:"tokyo",name:"Tokyo",nights:"5 nights",blurb:"Front-loaded deliberately: Tokyo is the most demanding and most rewarding stop, and you want it while you still have the legs for it. Two or three anchors a day, not five."},
-    {id:"fuji",name:"Mt Fuji",nights:"1 night",blurb:"Kawaguchiko now comes first. You sleep at the lake rather than day-tripping, because Fuji hides behind cloud on roughly half of March days and mornings are clearest — and because the Chūreitō shot is a dawn shot."},
-    {id:"hakone",name:"Hakone",nights:"1 night",blurb:"The classic onsen escape, and the second of two mountain nights. Volcanic valley, a lake with Fuji behind it, and a ryokan with a hot spring and a long dinner — positioned so you leave for Kyoto from Odawara, two hours door to door."},
-    {id:"kyoto",name:"Kyoto",nights:"4 nights",blurb:"Four nights, all starting early, and an arrival afternoon with room in it for a tea ceremony. Includes the Tōji flea market on the 21st, kimono rental for the Higashiyama circuit, and Nara as a day trip."},
+    {id:"tokyo",name:"Tokyo",nights:"6 nights",blurb:"Front-loaded deliberately: Tokyo is the most demanding and most rewarding stop, and you want it while you still have the legs for it. Six nights, one bed, no repacking — and Mt Fuji now runs as a day trip from here rather than an overnight. Two or three anchors a day, not five."},
+    {id:"hakone",name:"Hakone",nights:"1 night",blurb:"The one mountain night, and the only onsen stay left. Volcanic valley, a lake with a torii standing in it and Fuji behind, and a ryokan with a hot spring and a long dinner — positioned so you arrive straight from Tokyo on the Romancecar and leave for Kyoto from Odawara, two hours door to door."},
+    {id:"kyoto",name:"Kyoto",nights:"4 nights",blurb:"Four nights, all starting early, and an arrival afternoon that now walks the Philosopher's Path down to Nanzen-ji and on into Gion. Includes the Tōji flea market on the 21st, kimono rental for the Higashiyama circuit, and Nara as a day trip."},
     {id:"miyajima",name:"Miyajima",nights:"1 night",blurb:"Everyone day-trips this island. Staying over means the torii at sunset and again at dawn, with nobody else there — and on your dates both of those fall near low tide, so you can walk out to it twice."},
     {id:"osaka",name:"Osaka",nights:"4 nights",blurb:"Ending west puts you at the sumo, gives you a full day at Universal, keeps the last Saturday deliberately slow, and sends you home from a far gentler airport than Narita."}
   ],
@@ -394,26 +408,30 @@ const TRIP = {
      ],
      note:"<b>Last trains run roughly 00:00–00:30.</b> After that it's an expensive taxi or you're out until 05:00. Plan nights out near where you sleep, or treat an all-night karaoke room as the landing pad — that's the plan, not the failure."},
 
-    {n:3,date:"Sun 14 Mar",seg:"tokyo",title:"Anime day — Akihabara and Ikebukuro",sleep:"Tokyo",
+    {n:3,date:"Sun 14 Mar",seg:"tokyo",title:"Anime day · Akihabara, Ikebukuro, Borderless",sleep:"Tokyo",
      photos:[["akihabara","Akihabara"],["yoyogi","Tokyo at dusk"]],
      items:[
-      ["11:00","<b>Akihabara.</b> Start at eleven, not earlier — Yodobashi opens at 09:30 but Super Potato is 11:00 and Mandarake not until noon, so arriving early buys you an hour of closed shutters. GiGO arcades, Super Potato retro floors, Mandarake, Yodobashi. Three hours and you still will not finish it.",[]],
+      ["11:00","<b>Akihabara.</b> Start at eleven, not earlier — Yodobashi opens at 09:30 but Super Potato is 11:00 and Mandarake not until noon, so arriving early buys you an hour of closed shutters. GiGO arcades, Super Potato retro floors, Mandarake, Yodobashi.",[]],
       ["13:00","<b>Chūō-dōri goes pedestrian from about 13:00 on Sundays</b>, not all day — so the car-free street arrives while you are already here rather than being the reason to come early.",["free"]],
-      ["15:00","<b>Ikebukuro</b>, 25 minutes on the Yamanote — the <b>flagship Animate</b>, the largest in Japan, plus Otome Road and <b>Pokémon Center Mega Tokyo</b> in Sunshine City.",[]],
-      ["18:30","Dinner in Ikebukuro. An early finish on purpose — tomorrow starts at 07:30.",["food"]]
+      ["15:00","<b>Ikebukuro</b>, 25 minutes on the Yamanote — the <b>flagship Animate</b>, the largest in Japan, plus Otome Road and <b>Pokémon Center Mega Tokyo</b> in Sunshine City. Two hours, then move.",[]],
+      ["17:15","Across to <b>Azabudai Hills</b>, about 25 minutes. Early dinner in the building — there is plenty of food on the lower floors and you do not want to be hungry inside.",["food"]],
+      ["18:30","<b>teamLab Borderless, Azabudai Hills</b> — more than fifty works projected across a basement with no set route and no map, where pieces wander out of one room and into the next. {{3600}}–{{5600}} depending on date and timeslot; allow two to three hours. <b>Exit 4 of Roppongi-itchome connects straight into the building underground</b>, so you never surface. <b>Last entry is 20:00</b> — book the latest slot you can get, because the final ninety minutes are the quietest of the day.",["book","night"]],
+      ["21:00","Back to Shinjuku, 20 minutes. Tomorrow starts early.",[]]
      ],
-     note:"<b>Street Kart is cut.</b> Six separate RTO-issued International Driving Permits, each driver carrying licence and passport on the day, around {{10000}} a head — for one hour in a seatbelt-less kart in live Tokyo traffic. The paperwork outweighed the ride, and removing it means <b>nobody needs an IDP at all</b> on this trip. Anyone not into anime should peel off to <b>Yoyogi Park</b> for the Sunday scene — rockabilly dancers, drum circles, picnics — and rejoin at dinner."},
+     note:"<b>Borderless anchors this day on purpose.</b> Akihabara and Ikebukuro are shopping streets — good ones, but neither is a highlight, and this was the only day in the trip without one. <b>Chosen over teamLab Planets</b>: Borderless is the bigger, wander-with-no-map one, it is twenty minutes from Shinjuku rather than forty out to Toyosu, and nobody has to go barefoot or wade knee-deep. Planets is the swap if you would rather have the water rooms and the Floating Flower Garden — but pick one before you buy, because both are non-refundable. <b>A Sunday evening is the quietest weekend window</b>: the day crowd is draining out, and 14 March is an ordinary Sunday — the three-day holiday weekend on your dates is 20–22 March. <b>Street Kart is cut</b>, so nobody needs an IDP on this trip. Anyone not into anime should peel off to <b>Yoyogi Park</b> for the Sunday scene and rejoin at Azabudai."},
 
-    {n:4,date:"Mon 15 Mar",seg:"tokyo",title:"Tsukiji · Ghibli · teamLab after dark",sleep:"Tokyo",
-     photos:[["tsukiji","Breakfast sushi at Tsukiji"],["imperial-palace","The Imperial Palace moat"]],
+    {n:4,date:"Mon 15 Mar",seg:"tokyo",title:"Mt Fuji day trip — Chūreitō and the lake",sleep:"Tokyo",
+     photos:[["chureito","Mt Fuji from the Arakurayama hillside"]],
      items:[
-      ["07:30","<b>Tsukiji Outer Market</b> for breakfast — tamagoyaki on a stick, uni, fatty tuna, scallops off the grill. Shops run roughly 05:00 to 14:00 and restaurants from about 07:00. <b>Monday is deliberate</b>: the market is shut on Sundays and national holidays, and many shops also close on Wednesdays. Individual stalls vary, so treat any one shop as a maybe.",["food"]],
-      ["09:30","<b>Chidorigafuchi moat</b>, twenty minutes away — the public path along the Edo Castle walls, free, always open, and the first cherry trees in Tokyo to show colour. <b>The Imperial Palace East Gardens are closed today</b> (they shut every Monday and Friday); the moat walk is the better blossom spot anyway. Keep it short.",["free","nature"]],
-      ["Your slot","<b>Ghibli Museum, Mitaka</b>, {{1000}} — 25 minutes out on the Chūō line, two hours inside. Tickets are tied to a specific date AND entry time, reservation-only, no door sales. <b>On sale 10:00 JST on 10 February for March dates</b> via Lawson Ticket, which is 06:30 IST, and it sells out. <b>Build this whole day around whichever slot you get</b> — the calendar currently shows the 15th open and the 16th closed, which is why Ghibli sits on Monday and DisneySea on Tuesday.",["book"]],
-      ["17:30","<b>teamLab Planets, Toyosu</b> — barefoot throughout, including water rooms up to your knees, plus the moss garden and the Floating Flower Garden. It runs late, which is exactly why it sits in the evening: Ghibli closes at 18:00 and this does not, so the two never compete. <b>Timed tickets, advance only, and it sells out.</b> Confirm last entry when you book.",["book"]],
-      ["20:30","Back to Shinjuku, and <b>Golden Gai</b> if anyone still has legs. Two hundred-odd bars in six alleys, most seating five or six with a {{1000}} cover — so split into two groups of three. It is a walk home from here, which is the point.",["night"]]
+      ["07:00","<b>Shinjuku to the Fuji Five Lakes, about two hours.</b> The <b>Fuji Excursion</b> limited express runs direct from Shinjuku; the highway bus from Busta Shinjuku is cheaper and slower. <b>Reserve either well in advance</b> — both sell out in spring and six seats together is a big ask. Daypacks only; you sleep in Shinjuku again tonight.",["book"]],
+      ["09:15","Out at <b>Shimoyoshida</b> for the pagoda — change at Mt Fuji Station onto the Fujikyu local if your train does not stop there, or take a taxi the last stretch.",[]],
+      ["10:00","<b>Chūreitō Pagoda</b> at Arakurayama Sengen Park — <b>400 steps up</b> to the pagoda-and-Fuji shot you have seen a hundred times. There is a gentler switchback path beside the staircase if anyone wants it. Free, and the cherries here open late, so treat blossom as a bonus rather than the plan.",["free","nature"]],
+      ["12:00","Back down and across to Kawaguchiko. Lunch: <b>hōtō</b>, flat noodles in a miso hotpot, the local dish — ask for it without the meat stock if that matters.",["food"]],
+      ["13:30","<b>Oishi Park</b> on the north shore for Fuji straight across the water, with the lake in the foreground. This is the other classic angle, and it is a different photograph to the pagoda.",["free","nature"]],
+      ["15:00","<b>Mt Fuji Panoramic Ropeway</b>, {{900}} — older signs still call it the Kachi Kachi ropeway. Up for the lake-and-mountain view together, and the short walk above the top station if the weather holds.",["nature"]],
+      ["16:30","Train or bus back to Shinjuku, about two hours. Dinner there, and an early night — DisneySea is at the gates before opening tomorrow.",["food"]]
      ],
-     note:"<b>The Ghibli Museum is the hardest ticket of the whole trip</b> — harder than the sumo. One person needs to be awake at 06:30 IST on 10 February with six names ready. <b>teamLab Planets is the second hardest, and it is more urgent than it looks</b>: March slots start releasing around late December, so check the booking page now rather than waiting for February. If anyone would rather not go barefoot or wade, <b>teamLab Borderless at Azabudai Hills</b> is the dry alternative — but pick one before you buy, because both are non-refundable."},
+     note:"<b>This replaces the Kawaguchiko overnight, and the trade is honest.</b> You gain a sixth Tokyo night, delete the worst transfer in the trip — the Kawaguchiko-to-Hakone change at Gotemba — and unpack once instead of three times. <b>What you lose is the dawn version and the second chance.</b> Chūreitō at sunrise is only possible if you sleep at the lake; the first train from Shinjuku cannot get you there before about nine. And <b>Fuji is cloud-hidden on roughly half of March days</b>, so a single fixed day is one roll of the dice where the overnight gave you two — the lake at sunset and the pagoda next morning. <b>It sits on Monday because Monday is the only pre-DisneySea day available</b>: Friday is arrival, Saturday is day two with jet lag, Sunday is locked to Akihabara by the pedestrian street, and Tuesday is the lightest crowd day at DisneySea. If the forecast is hopeless the night before, this is the one day in the trip worth rethinking on the spot — Nikko and Kamakura are both reachable alternatives."},
 
     {n:5,date:"Tue 16 Mar",seg:"tokyo",title:"Tokyo DisneySea",sleep:"Tokyo",
      photos:[],
@@ -427,43 +445,42 @@ const TRIP = {
      ],
      note:"<b>DisneySea sits last in Tokyo on purpose, and Sunday would be the worst possible choice.</b> Tuesday is the lightest crowd day of the week at Tokyo Disney Resort; Sunday is the heaviest. The order of the whole Tokyo block is locked by three constraints, not preference: <b>Akihabara has to be Sunday</b> for the pedestrian street, <b>Tsukiji cannot be Sunday</b> because the market is shut, and <b>Ghibli cannot be Tuesday</b> on this calendar. It also means your hardest Tokyo day is followed immediately by Fuji and an onsen. Adult 1-Day Passport is variable-priced, roughly {{8400}} to {{10900}} — buy a dated ticket the day sales open. Budget {{2000}} per ride for Premier Access. <b>A full day for six people is three or four headline rides, not eight</b>; plan for that and you will enjoy it."},
 
-    {n:6,date:"Wed 17 Mar",seg:"fuji",title:"Into Kawaguchiko · Fuji across the lake",sleep:"Kawaguchiko",
-     photos:[["fuji-kawaguchiko","Mt Fuji from Kawaguchiko"]],
+    {n:6,date:"Wed 17 Mar",seg:"tokyo",title:"Tsukiji · the Palace moat · Ghibli",sleep:"Tokyo",
+     photos:[["tsukiji","Breakfast sushi at Tsukiji"],["imperial-palace","The Imperial Palace moat"]],
      items:[
-      ["09:30","<b>Forward the big bags straight to Kyoto</b> by takkyubin from the Tokyo hotel desk — you do not come back through Tokyo, so anything left here is gone. Daypacks for two mountain nights.",["book"]],
-      ["10:30","<b>Shinjuku to Kawaguchiko, about two hours</b> — the Fuji Excursion limited express runs direct, or the highway bus from Busta Shinjuku. <b>Reserve either in advance</b>; both sell out in spring and six seats together is not a walk-up proposition.",["book"]],
-      ["12:30","Check in lakeside. Lunch: <b>hōtō</b>, flat noodles in a miso hotpot, the local dish — ask for it without the meat stock if that matters.",["food"]],
-      ["14:30","<b>Oishi Park</b> for Fuji straight across the water, then the <b>Mt Fuji Panoramic Ropeway</b>, {{900}} — older signs still call it the Kachi Kachi ropeway.",["nature"]],
-      ["17:00","<b>Onsen.</b> Walk down to the shore afterwards if the cloud has lifted — two minutes, and free.",[]],
-      ["19:00","Izakaya dinner, then step outside: stars, and Fuji as a black silhouette.",["food","nature"]]
+      ["07:30","<b>Tsukiji Outer Market</b> for breakfast — tamagoyaki on a stick, uni, fatty tuna, scallops off the grill. Shops run roughly 05:00 to 14:00 and restaurants from about 07:00. <b>Wednesday is the compromise</b>: many shops close on Wednesdays as well as Sundays, so expect a thinned-out market rather than the full one. Individual stalls vary, so treat any one shop as a maybe.",["food"]],
+      ["09:30","<b>Chidorigafuchi moat</b>, twenty minutes away — the public path along the Edo Castle walls, free, always open, and the first cherry trees in Tokyo to show colour. <b>The Imperial Palace East Gardens are closed today</b> (they shut every Monday and Friday, and today is neither — but the moat walk is the better blossom spot anyway). Keep it short.",["free","nature"]],
+      ["Your slot","<b>Ghibli Museum, Mitaka</b>, {{1000}} — 25 minutes out on the Chūō line, two hours inside. Tickets are tied to a specific date AND entry time, reservation-only, no door sales. <b>On sale 10:00 JST on 10 February for March dates</b> via Lawson Ticket, which is 06:30 IST, and it sells out. <b>Confirm the 17th is open before you buy</b> — Ghibli closes Tuesdays and the calendar previously showed the 16th shut; the 17th should be fine, but the whole shape of this day depends on it.",["book"]],
+      ["16:00","Back into town. <b>Deliberately nothing after this</b> — Shinjuku at your own pace, Omoide Yokochō again, or Golden Gai if anyone has legs. Pack tonight: tomorrow you move to Hakone and the big bags go ahead to Kyoto.",["night"]]
      ],
-     note:"<b>Kawaguchiko now comes before Hakone, and that reorder is the single biggest fix in this revision.</b> In the old running order you climbed to Chūreitō at dawn and then spent four and a half hours getting to Kyoto via Mishima — the worst day of the trip by some distance. Putting the lake first means the dawn climb is followed by a short hop to Hakone, and Kyoto is reached the next day from Odawara in about two hours. <b>Two mountain nights with two different Fuji angles is deliberate</b>: the mountain is cloud-hidden on roughly half of March days, so two bases and two mornings doubles your odds."},
+     note:"<b>Ghibli is the hardest ticket of the whole trip</b> — harder than the sumo. One person needs to be awake at 06:30 IST on 10 February with six names ready. <b>Why this sits on Wednesday:</b> Ghibli and the Fuji day trip were swapped so that Fuji lands before DisneySea, which is what you asked for. The cost is Tsukiji on a Wednesday instead of a Monday — a partly shuttered market rather than a full one. <b>That was the right trade on commute grounds:</b> the alternative was Tsukiji at 07:30 on Saturday the 13th before Meiji Jingū, which makes a thirteen-hour day two with a cross-city hop on a body still running on IST. This way Wednesday stays light, which is what the day before a mountain move should be."},
 
-    {n:7,date:"Thu 18 Mar",seg:"hakone",title:"Chūreitō at dawn · over to Hakone · volcano, lake, onsen",sleep:"Hakone",
-     photos:[["chureito","Mt Fuji from the Arakurayama hillside"],["hakone","Lake Ashi"]],
+    {n:7,date:"Thu 18 Mar",seg:"hakone",title:"Into Hakone · volcano, lake, onsen",sleep:"Hakone",
+     photos:[["hakone","Lake Ashi"]],
      items:[
-      ["06:00","<b>Chūreitō Pagoda</b> at Arakurayama Sengen Park — 400 steps up to the pagoda-and-Fuji shot you have seen a hundred times. Sunrise is about 05:50 in mid-March and the first train is later, so <b>split two taxis</b> rather than miss the light. If the mountain is clouded out, go back to bed; you have another morning tomorrow.",["free","nature"]],
-      ["09:00","Breakfast and checkout.",["food"]],
-      ["10:00","<b>Kawaguchiko to Hakone, about two and a half hours</b>, changing at Gotemba. <b>Look up the actual bus times before you commit</b> and leave a buffer at the change — this is the one fiddly leg left in the trip. Have the hotel desk call ahead if the Japanese is beyond you.",[]],
-      ["12:30","Drop bags at the ryokan. Buy the <b>2-day Hakone Freepass</b> — take the {{6000}} Odawara version, not the {{7100}} Shinjuku one, which bundles a Shinjuku return you will never use. It covers the mountain railway, cable car, ropeway, Lake Ashi cruise and three bus networks.",["book"]],
-      ["13:15","<b>Run the loop in reverse.</b> Coming in from Gotemba puts you at the Tōgendai end, so start with the <b>pirate ship across Lake Ashi</b> and the <b>Hakone Shrine torii</b> standing in the water — one of the great photographs in Japan, and free — then take the ropeway up rather than down.",["free","nature"]],
-      ["15:00","<b>Owakudani</b> — a live volcanic valley venting sulphur, with Fuji behind it on a clear day. Eat a <b>black egg</b> boiled in the hot springs; local lore says each one adds seven years to your life. <b>Check the last ropeway times that morning</b> and work backwards from them.",["nature","food"]],
-      ["17:00","Cable car and mountain railway down to the <b>ryokan</b>. Onsen before dinner, then a long kaiseki dinner in yukata.",["food"]],
+      ["08:30","<b>Forward the big bags straight to Kyoto by takkyubin</b> from the hotel desk — you do not come back through Tokyo, so anything left here is gone. Daypacks for one mountain night.",[]],
+      ["09:30","<b>Shinjuku to Hakone-Yumoto on the Odakyu Romancecar, about 90 minutes.</b> Reserve seats; the forward-facing observation carriages go first.",["book"]],
+      ["11:15","Drop bags at the ryokan in <b>Gora or Sengokuhara</b> — up in the trees, not down in the station town. Then buy the <b>2-day Hakone Freepass</b> and <b>price both versions before you do</b>: the {{7100}} Shinjuku Freepass bundles an Odakyu return you will never use, because you leave for Kyoto from Odawara. The {{6000}} Odawara version plus a one-way ticket in is usually cheaper. Either way it covers the mountain railway, cable car, ropeway, the lake cruise and three bus networks — eight operators in all.",["book"]],
+      ["12:00","<b>Run the loop.</b> Coming in from Hakone-Yumoto you take it the standard way round: mountain railway up through the switchbacks to Gora, then the cable car, then the <b>ropeway over Owakudani</b>.",["nature"]],
+      ["13:30","<b>Owakudani</b> — a live volcanic valley venting sulphur, with Fuji behind it on a clear day. Eat a black egg boiled in the hot springs; local lore says each one adds seven years to your life. <b>Check the ropeway is running before you set out</b> — it closes on volcanic activity and gas readings, and the buses are the fallback.",["nature","food"]],
+      ["15:00","Down to Tōgendai and the <b>pirate ship across Lake Ashi</b>, with the <b>Hakone Shrine torii standing in the water</b> at the far end — one of the great shots in Japan, and on a clear afternoon Fuji sits directly behind the lake.",["nature"]],
+      ["17:00","Bus or cable car back up to the ryokan. <b>Onsen before dinner</b>, then a long kaiseki dinner in yukata.",["food"]],
       ["21:00","Second soak. This is the night nobody sets an alarm for.",[]]
      ],
-     note:"<b>The second hot-spring night, and the splurge of the trip.</b> Expect {{18000}} to {{28000}} a head with dinner and breakfast included. <b>Nobody in the group has tattoos, so you do not need to pay the private-bath premium</b> — standard rooms are fine and the public baths are the better experience, which also widens the field of bookable ryokan considerably. Six people need either three twin rooms or two larger Japanese-style rooms. <b>Tell them about the vegetarians when you book, not on arrival</b> — kaiseki is planned days ahead and fish dashi is in almost everything by default."},
+     note:"<b>Hakone is now the only mountain night, and it kept the slot on purpose.</b> It has more to do than Kawaguchiko, better ryokan, and — the deciding factor — <b>it exits cleanly to Kyoto</b>, because Odawara sits on the Tōkaidō Shinkansen. Leaving from Kawaguchiko costs about four hours. <b>The loop runs the opposite way round from the old plan</b>, which came in from Gotemba at the Tōgendai end; arriving at Hakone-Yumoto means railway first and the lake last, which also puts the torii in afternoon light. <b>Placed immediately after DisneySea</b>, which is the best possible recovery, and immediately before Kyoto."},
 
-    {n:8,date:"Fri 19 Mar",seg:"kyoto",title:"Into Kyoto · tea ceremony · Gion and the gates at night",sleep:"Kyoto",
+    {n:8,date:"Fri 19 Mar",seg:"kyoto",title:"Into Kyoto · Philosopher's Path · Gion and the gates at night",sleep:"Kyoto",
      photos:[["gion","Gion"],["fushimi-inari","Fushimi Inari after dark"]],
      items:[
       ["08:30","Breakfast at the ryokan — usually an event in itself — then a last soak before checkout.",["food"]],
       ["10:30","<b>Hakone-Yumoto to Odawara, then the Shinkansen to Kyoto — about two hours all in.</b> Reserve a Hikari where you can. This is the dividend from flipping the Fuji order: you arrive with an afternoon instead of an evening.",[]],
       ["13:00","Check in to <b>Gion or Higashiyama</b>. Drop everything.",[]],
-      ["15:30","<b>Tea ceremony</b>, about {{8000}} a head for a private session for six — Camellia's Flower Teahouse is in Higashiyama, a walk from where you are sleeping. Ninety minutes, and <b>confirm it is conducted in English</b> when you book, because not every house does.",["book"]],
+      ["15:00","<b>The Philosopher's Path</b>, walked north to south. Two kilometres of canal lined with several hundred cherry trees — in late March they may just be opening, which would make this the best blossom walk available to you. Start at the <b>Ginkaku-ji gate</b>: photograph it, but <b>do not pay in</b>. The \"Silver Pavilion\" is not silver and never was, and after Kinkaku-ji's actual gold leaf it is the classic anticlimax.",["free","nature"]],
+      ["16:45","<b>Nanzen-ji</b> at the southern end — grounds free, and the <b>Suirokaku</b>, a Meiji-era brick aqueduct running straight through a Zen temple compound, which looks like nothing else in Japan. Climb the Sanmon gate ({{600}}) if there is light left. From here it is fifteen minutes down into Gion.",["free"]],
       ["18:00","<b>Gion Shirakawa</b> at dusk: willows, canal, wooden teahouses. Then <b>Pontochō</b>, one lantern-lit alley of izakaya along the river, for dinner.",["food","night"]],
       ["21:30","<b>Fushimi Inari after dark.</b> Fifteen minutes by JR. Open 24 hours, free, lit — and you will have the vermilion gate tunnels almost entirely to yourselves. <b>This is the better version</b>, not the consolation prize: by day the lower gates are a queue.",["free"]]
      ],
-     note:"<b>Nishiki Market is cut from today and the tea ceremony takes its place.</b> You will pass through Nishiki on the 21st and 22nd anyway, and a market graze is a poor use of the one slot in Kyoto where you have a free afternoon and are already standing in Higashiyama. <b>Book the teahouse in advance</b> — six people is a private booking, not a drop-in."},
+     note:"<b>The tea ceremony is cut and the Philosopher's Path takes its place.</b> At {{8000}} a head for ninety minutes it was the highest cost-per-minute item in the trip, it is not Kyoto-specific — you can do one in Tokyo, Osaka or outside Japan — and ninety minutes of seiza divides a group of six first-timers more than anything else in the plan. The Path is free, outdoors, seasonal, and it flows: north Higashiyama down to Nanzen-ji, then straight on into Gion at dusk. <b>Nishiki Market also stays cut</b> — you pass through it on the 21st and 22nd anyway. <b>Why the Path is here and not Monday:</b> putting it on the 22nd would have cost you Kinkaku-ji and Ryōan-ji, and this arrival afternoon was otherwise empty. If anyone still wants matcha and wagashi, the garden teahouses in Higashiyama serve it for a few hundred yen on the 21st while you are in kimono."},
 
     {n:9,date:"Sat 20 Mar",seg:"kyoto",title:"Nara — deer, the Great Buddha, lanterns",sleep:"Kyoto",
      photos:[["nara-deer","Sika deer, Nara Park"],["todaiji","Tōdai-ji"]],
@@ -575,23 +592,19 @@ const TRIP = {
       ["—","<b>Be at KIX three hours before departure.</b> Six people, tax-free receipts to process and customs will eat the time.",[]],
       ["Evening","Land in Bangalore the same day, via Delhi. Japan is only 3½ hours ahead so there's barely any jet lag — but it's a long travel day, so take a late start on Monday if you can.",[]]
      ],
-     note:"<b>Sixteen nights, six bases, two Fuji mornings, two onsen, two theme parks, the sumo and a tea ceremony.</b>"}
+     note:"<b>Sixteen nights, five bases, Fuji from the pagoda and the lake, an onsen night, two theme parks, the sumo, the kimono circuit and the torii at dawn.</b>"}
   ],
   stays:[
-    ["Tokyo","12-16 Mar","5 nights","Shinjuku — already the right call",
+    ["Tokyo","12-17 Mar","6 nights","Shinjuku — already the right call",
      "Golden Gai, Omoide Yokocho and Kabukicho are a WALK HOME from here, not a taxi, which is the whole point when the last train goes at midnight. The Fuji Excursion and the highway bus to Kawaguchiko both leave from this station, Mitaka for Ghibli is straight up the Chuo line, and Shibuya is two stops. Take the Narita Express in from the airport, which runs here directly.",
      38000,46000,
      "Three twin rooms in a business hotel (Keio Presso, Sunroute, Gracery) run 18-26k a twin. A licensed 3-bedroom apartment is usually cheaper for six and gives the vegetarians a kitchen. Hostel private rooms (UNPLAN, Grids, Wise Owl) are the floor."],
-    ["Mt Fuji","17 Mar","1 night","Kawaguchiko north shore, near the lake",
-     "The north shore looks back across the water at the mountain. Stay close enough to WALK to the shore - two minutes out of the door beats any window.",
-     62000,78000,
-     "Onsen hotel or ryokan with half-board, 15-25k per person. <b>Do NOT pay the Fuji-view room premium.</b> You are in the room to sleep, the shore is a short walk, Fuji is cloud-hidden on roughly half of March days, and you will be at Chureito Pagoda at dawn for the far better view anyway. Spend the difference on the ONSEN and on being walkable to the lake and the bus stop instead."],
     ["Hakone","18 Mar","1 night","Gora or Sengokuhara, NOT Hakone-Yumoto",
      "Yumoto is the station town: convenient and ordinary. Gora is higher up, quieter, in the trees, and has the better ryokan for the same money. You are here for one night and the ryokan IS the experience, so put it where the setting is. Check the walk from the ryokan to the nearest mountain-railway stop before booking - some of the Sengokuhara places are bus-only.",
      100000,115000,
      "An onsen ryokan with dinner and breakfast is 18-30k per person. The most expensive night of the trip, deliberately. NO TATTOOS IN THE GROUP, so skip the private-bath premium - standard rooms are fine, the public baths are better, and the field of bookable ryokan is much wider. Tell them about the vegetarians when you book, not on arrival."],
     ["Kyoto","19-22 Mar","4 nights","GION or HIGASHIYAMA, not Kyoto Station",
-     "This is the biggest upgrade available in the whole trip. Gion empties completely once the day-trippers leave - lantern-lit lanes, almost nobody, and you are living in it rather than visiting it. The tea ceremony on arrival day and the kimono circuit on the 21st are both on your doorstep. Kyoto Station is efficient and soulless.",
+     "This is the biggest upgrade available in the whole trip. Gion empties completely once the day-trippers leave - lantern-lit lanes, almost nobody, and you are living in it rather than visiting it. The Philosopher's Path on arrival day and the kimono circuit on the 21st are both on your doorstep. Kyoto Station is efficient and soulless.",
      46000,60000,
      "A whole machiya townhouse for six in Gion or Higashiyama is 60-110k a night and is both the nicest and often the best-value option, because you are not paying six separate per-person rates. Three twins near the station are the cheap fallback at 20-30k each. THE TRADE: you add roughly 15-20 minutes to each day's first leg, since Nara, Arashiyama, Toji and the Hiroshima train all start at Kyoto Station. Worth it. Book by December either way - late March is the tightest market of your trip."],
     ["Miyajima","23 Mar","1 night","On the island, full stop",
@@ -607,28 +620,26 @@ const TRIP = {
     ["Now — December 2026",[
       "Confirm the booked return departs KIX, not Tokyo",
       "Book the Miyajima island stay FIRST — scarcest bed in the whole trip",
-      "Book the Hakone onsen ryokan — standard rooms, no private bath needed; note the vegetarians now",
-      "Book the Kawaguchiko lakeside onsen stay",
-      "Book Tokyo and Kyoto beds — these surge and sell out first",
-      "CHECK teamLab Planets booking now — March slots start releasing around late December and it sells out",
+      "Book the Hakone onsen ryokan in Gora or Sengokuhara — standard rooms, no private bath needed; note the vegetarians now. This is now the ONLY onsen night",
+      "Book Tokyo (six nights, one room set) and Kyoto beds — these surge and sell out first",
+      "CHECK teamLab Borderless booking now — evening slots go first and last entry is 20:00",
       "Book Kyoto kimono rental for six on 21 Mar — national holiday in spring break, will not take walk-ins",
-      "Book the Camellia tea ceremony for 19 Mar, private session for six, and confirm English",
       "Start the eVISA for all six through an accredited agency",
       "Travel insurance for six"
     ]],
     ["January 2027",[
       "Book the Osaka stay",
+      "Reserve the Odakyu Romancecar, Shinjuku to Hakone-Yumoto, morning of 18 Mar",
       "Tokyo DisneySea dated tickets the day sales open, plus Premier Access",
       "Check the current Fantasy Springs entry rules in the Disney app",
-      "Reserve the Fuji Excursion or highway bus seats, Shinjuku to Kawaguchiko",
+      "Reserve the Fuji Excursion or highway bus seats BOTH WAYS for 15 Mar — Shinjuku to the Fuji Five Lakes and back the same day",
       "USJ Studio Passes + Express Pass — no gate sales, buy before you fly"
     ]],
     ["February 2027",[
-      "10 Feb, 10:00 JST (06:30 IST): Ghibli Museum tickets on Lawson Ticket — sells out, set an alarm",
+      "10 Feb, 10:00 JST (06:30 IST): Ghibli Museum tickets on Lawson Ticket for WED 17 MAR — check the 17th is open the moment the calendar appears, then set an alarm; it sells out",
       "6 Feb, 10:00 JST: sumo tickets at sumo.pia.jp/en — balcony C",
       "13 Feb: Shibuya Sky sunset slot — opens about 4 weeks ahead and Saturday sunsets go within hours",
       "19 Feb: reserve six Shinkansen seats, Odawara → Kyoto on 19 Mar (bookings open one month ahead)",
-      "Check the Hakone-to-Gotemba-to-Kawaguchiko bus times and build in a buffer",
       "Kansai–Hiroshima Area Pass online, collect at Kyoto",
       "Check the Miyajima tide table for 23–24 Mar",
       "Buy eSIMs for all six",
@@ -645,18 +656,49 @@ const TRIP = {
       "HappyCow installed if anyone is vegetarian"
     ]]
   ],
-  money:[["Flights",66000,72000],["Beds, 16 nights",68000,82000],["Intercity rail",29000,31000],
-         ["Local transport",6000,7000],["Food and drink",30000,34000],["Experiences",30000,45000],
+  money:[["Flights",66000,72000],["Beds, 16 nights",66000,80000],["Intercity rail",29000,31000],
+         ["Local transport",6000,7000],["Food and drink",30000,34000],["Experiences",26000,40000],
          ["Visa, insurance, eSIM",8000,8000],["Buffer",20000,22000]]
 };
 
-TRIP.heroSub = "Five nights in Tokyo while we're still fresh, then two mornings at Mt Fuji, Kyoto, Miyajima and Osaka — with a tea ceremony, kimono in Higashiyama, the sumo, and cherry blossom as a lottery ticket.";
-TRIP.moneyNote = "Per person, everything in — and these rows now actually add up to the headline, which the previous draft's did not. Revised after two independent reviews. The biggest saving still stands: skipping the national JR Pass, which is ¥80,000 for 14 days, when this route costs roughly ¥50,000 à la carte. Late March is JR peak season, which adds about ¥400 a leg to reserved seats. Experiences is the widest row because it carries DisneySea, USJ with an Express Pass, Ghibli, teamLab, the sumo, the tea ceremony and the kimono rental.";
+TRIP.heroSub = "Six nights in Tokyo while we're still fresh — with Mt Fuji as a day trip — then an onsen night in Hakone, Kyoto, Miyajima and Osaka, with kimono in Higashiyama, the sumo, and cherry blossom as a lottery ticket.";
+TRIP.moneyNote = "Per person, everything in — and these rows now actually add up to the headline, which the previous draft's did not. Revised after two independent reviews. The biggest saving still stands: skipping the national JR Pass, which is ¥80,000 for 14 days, when this route costs roughly ¥50,000 à la carte. Late March is JR peak season, which adds about ¥400 a leg to reserved seats. Experiences is the widest row because it carries DisneySea, USJ with an Express Pass, Ghibli, teamLab Borderless, the sumo and the kimono rental. Beds came down because the Kawaguchiko ryokan night is replaced by a sixth, much cheaper Tokyo night, and Experiences came down because the tea ceremony is out.";
 TRIP.worth = [["Grand Sumo, balcony C",4500],["DisneySea + Premier Access",13000],
-  ["USJ Studio Pass + Express Pass",15200],["teamLab Planets",3800],
-  ["Tea ceremony, private for six",8000],["Kimono rental for the day",5000],
+  ["USJ Studio Pass + Express Pass",15200],["teamLab Borderless",4200],
+  ["Kimono rental for the day",5000],
   ["Shibuya Sky at sunset",2700],["Mt Misen ropeway",2000],
   ["Kansai–Hiroshima rail pass",17000]];
+TRIP.bestof = [
+  ["Tokyo","6 nights · Shinjuku",[
+    ["Fri 12","1. Sensō-ji lit up at 17:00, day-trippers gone · 2. Yakitori in Omoide Yokochō · 3. The Nakamise arcade","Sensō-ji in the evening"],
+    ["Sat 13","1. Shibuya Sky at sunset, 230 m and open-air · 2. The Scramble Crossing after dark · 3. Meiji Jingū, quiet at 09:30 · 4. Ura-Harajuku vintage lanes · 5. Takeshita-dōri, rammed","Shibuya Sky, sunset slot — mid-March sunset is about 17:50"],
+    ["Sun 14","1. teamLab Borderless after dark · 2. Super Potato and Mandarake · 3. Flagship Animate and Pokémon Center Mega Tokyo · 4. Chūō-dōri car-free from 13:00","teamLab Borderless, 18:30 entry"],
+    ["Tue 16","1. Fantasy Springs · 2. Mediterranean Harbor after dark and the harbour show · 3. Journey to the Center of the Earth · 4. Tower of Terror · 5. Soaring: Fantastic Flight","Fantasy Springs — and the harbour at night"],
+    ["Wed 17","1. Ghibli Museum · 2. Tsukiji breakfast — tamagoyaki, uni, fatty tuna · 3. Chidorigafuchi moat and the first cherries","Ghibli Museum — the hardest ticket of the trip"]
+  ]],
+  ["Mt Fuji","Day trip from Tokyo · Mon 15",[
+    ["Mon 15","1. Chūreitō Pagoda with Fuji behind · 2. Oishi Park, Fuji straight across the water · 3. Mt Fuji Panoramic Ropeway · 4. Hōtō noodles","Chūreitō Pagoda — midday light, and cloud is a coin flip"]
+  ]],
+  ["Hakone","1 night · Gora or Sengokuhara",[
+    ["Thu 18","1. The Hakone Shrine torii standing in Lake Ashi · 2. Owakudani venting sulphur, Fuji behind on a clear day · 3. Kaiseki in yukata · 4. The second soak at 21:00 · 5. The pirate ship across the lake · 6. Black eggs","The lake torii — and the onsen night nobody sets an alarm for"]
+  ]],
+  ["Kyoto","4 nights · Gion / Higashiyama",[
+    ["Fri 19","1. Fushimi Inari at 21:30, empty · 2. The Philosopher\u2019s Path and the Nanzen-ji aqueduct at golden hour · 3. Gion Shirakawa at dusk · 4. Pontochō for dinner","Fushimi Inari after dark — the gate tunnels to yourselves"],
+    ["Sat 20","1. Tōdai-ji and the fifteen-metre Great Buddha · 2. Kasuga Taisha, 3,000 lanterns through cedar · 3. The bowing deer · 4. Naramachi lunch","Tōdai-ji — genuinely overwhelming at first look"],
+    ["Sun 21","1. Kiyomizu-dera from 16:00 in kimono as the light goes gold · 2. The Kōbō-san market, 1,000+ pitches · 3. Sanjūsangendō and its 1,001 Kannon · 4. Ninenzaka and Sannenzaka · 5. Tōji Treasure Hall","Higashiyama in kimono at golden hour — and the Kōbō-san market"],
+    ["Mon 22","1. Otagi Nenbutsu-ji and its 1,200 rakan · 2. The bamboo grove at 08:15, empty · 3. Kinkaku-ji · 4. Adashino Nenbutsu-ji · 5. The Saga-Toriimoto preserved street · 6. Ryōan-ji · 7. Tenryū-ji","The 1,200 rakan, the grove before the coaches — and Kinkaku-ji, the most famous image in Kyoto"]
+  ]],
+  ["Miyajima and Hiroshima","1 night on the island",[
+    ["Tue 23","1. Sunset at the floating torii, tide out, day-trippers gone · 2. Mt Misen summit over the Inland Sea · 3. The island silent by nine, deer in the streets · 4. Grilled oysters · 5. Daishō-in","Torii at sunset — low water about 16:22"],
+    ["Wed 24","1. The torii at sunrise · 2. The Peace Memorial Museum and the A-Bomb Dome · 3. Dōtonbori after dark and the Glico sign · 4. Hiroshima okonomiyaki · 5. Hōzenji Yokochō","The torii at dawn — the best thirty minutes of the trip"]
+  ]],
+  ["Osaka","4 nights · Namba",[
+    ["Thu 25","1. Grand Sumo, top division and the bow-twirling · 2. Going in at 13:00 to a near-empty hall and sitting close · 3. Kuromon Market breakfast · 4. Den-Den Town · 5. Solaniwa Onsen or all-night karaoke","The sumo — and the near-empty early hall is the underrated half"],
+    ["Fri 26","1. Super Nintendo World and Mario Kart · 2. Universal Cool Japan 2027 — Sailor Moon, Detective Conan, The Apothecary Diaries · 3. The Wizarding World · 4. Hollywood Dream","Super Nintendo World at opening"],
+    ["Sat 27","1. No alarm · 2. Onitsuka Tigers with the tax refund · 3. Osaka Castle park, plum and the first cherries · 4. Last dinner, spent properly · 5. Optional: Himeji Castle","The slow morning — the decompression is the point"]
+  ]]
+];
+
 TRIP.footer = "Prepared 28 November 2026 · revised 13 December 2026 after two independent model reviews · Rupee figures use <b>¥1 = ₹0.583</b><br>Times are planning targets, not reservations. Re-check opening hours, ticket release dates, the Miyajima tide table and the eVISA route on official sites before booking.<br><span id='credits'></span>";
 
 
@@ -718,7 +760,7 @@ function render(){
   if(hs){ $("#heroImg").src=DIR+PHOTOS[hs].file; $("#heroImg").alt="Japan"; }
   $("#heroSub").textContent=TRIP.heroSub||"Seven nights in Tokyo while we're still fresh, then Mt Fuji, Kyoto, Miyajima and Osaka.";
   $("#hstats").innerHTML=TRIP.stats.map(([a,b])=>`<div class="hstat"><b>${a}</b><span>${b}</span></div>`).join("");
-  $("#chips").innerHTML=TRIP.segments.map(s=>`<button class="nav" data-go="${s.id}">${s.name}<span style="opacity:.5;font-weight:400"> ${s.nights.split(" ")[0]}n</span></button>`).join("");
+  $("#chips").innerHTML=TRIP.segments.map(s=>`<button class="nav" data-go="${s.id}">${s.name}<span style="opacity:.5;font-weight:400"> ${s.nights.split(" ")[0]}n</span></button>`).join("")+(TRIP.bestof?'<button class="nav" data-go="bestof">Best of</button>':"");
 
   let h="";
   TRIP.segments.forEach((seg,si)=>{
@@ -794,6 +836,18 @@ function render(){
    </div><div><table class="mt"><tr><th>Worth paying for</th><th class="n">Per head</th></tr>
    ${(TRIP.worth||[]).map(([k,v])=>`<tr><td>${k}</td><td class="n">${inr(v)}</td></tr>`).join("")}
    </table></div></div></section></div>`;
+
+  if(TRIP.bestof){
+    h+=`<div class="wrap"><section class="segblock" id="bestof">
+      <div class="moneyhead"><h2>Best of, by city</h2>
+      <p>Every day ranked by what actually carries it, with the one or two things that would be a loss to miss. Nine days rest on a single thing; four have a genuine pair.</p></div>
+      ${TRIP.bestof.map(([city,sub,rows])=>`
+        <h3 class="bocity">${city}<span>${sub}</span></h3>
+        <table class="mt bot"><tr><th>Day</th><th>Best parts, ranked</th><th>&#9733; Standout</th></tr>
+        ${rows.map(([d,best,star])=>`<tr><td class="bod">${d}</td><td>${best}</td><td class="bos">${star}</td></tr>`).join("")}
+        </table>`).join("")}
+    </section></div>`;
+  }
 
   $("#main").innerHTML=h;
   $("#foot").innerHTML=TRIP.footer||"";
